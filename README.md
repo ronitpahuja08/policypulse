@@ -1,5 +1,22 @@
 # PolicyPulse
 
+## Start here
+
+**Problem:** RBI and SEBI updates arrive across listings and PDFs; reviewing them requires collection, extraction and prioritisation.
+
+**Implemented workflow:** collect notifications → extract PDF text → deduplicate records → classify with a configured Gemini key → build a priority-grouped brief. The email sender requires explicit activation.
+
+| Explore | Where to go |
+|---|---|
+| Install and configure | [Setup](#setup-one-time) |
+| Collect a small batch | [Run locally](#run-it-locally) |
+| Generate classification | [Classifier](#classifier-google-gemini-free-tier) |
+| Preview a brief without sending | [Email distribution](#email-distribution) |
+| Inspect output construction | [Brief generator](distribution/generate_brief.py) |
+| Understand automation | [Daily automation](#daily-automation-github-actions) |
+
+**Expected output:** stored regulatory documents with source URLs; configured classification adds severity, affected entities and summaries. Briefs group classified items by priority and retain items needing manual review. These are generated summaries, so readers should check the original regulatory document before acting.
+
 Regulatory-intelligence for Indian financial compliance. PolicyPulse crawls Indian
 financial regulators daily (starting with the **RBI**), and stores a structured record
 of every notification. Later it will classify them and generate a daily compliance
